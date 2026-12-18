@@ -76,15 +76,15 @@ cd ../..
 Test episodes use the same TraceExtract directory format as training (§2 of
 `TRAINING.md`). Pass them via `--test_dirs` (globs allowed).
 
-Download the release bundle (see also the README **Release artifacts** section):
+Run the download and evaluation commands from the repository root.
 
 ```bash
 hf download furonghuang-lab/mu0 --local-dir mu0_release
-cd mu0_release && tar -xf test_set.tar
+tar -xf mu0_release/test_set.tar -C mu0_release
 ```
 
-This gives `final_ckpt/`, `test_set/`, and `normalizer_stats.json` — pass
-them to `--checkpoint`, `--test_dirs`, and `--delta_stats_path` respectively.
+The examples below use the checkpoint, test episodes, and normalization stats
+under `mu0_release/`.
 
 ---
 
@@ -94,10 +94,10 @@ them to `--checkpoint`, `--test_dirs`, and `--delta_stats_path` respectively.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python src/lerobot/scripts/lerobot_predict_trace_mu0_image_only.py \
-  --checkpoint=/path/to/final_ckpt \
-  --test_dirs='[/path_to/test_set/*/*]' \
-  --delta_stats_path=/path/to/normalizer_stats.json \
-  --first_frame_only=true --first_frame_offset=[4,8,12] \
+  --checkpoint=mu0_release/final_ckpt \
+  --test_dirs='[mu0_release/test_set/*/*]' \
+  --delta_stats_path=mu0_release/normalizer_stats.json \
+  --first_frame_only=true --first_frame_offset='[4,8,12]' \
   --n_min=16 --n_max=16 \
   --use_kp_from_dataset=true --use_depth_from=none --no_provide_history=true \
   --num_samples_for_metrics=5 \
@@ -153,8 +153,8 @@ on the fly).
 ```bash
 conda activate mu0_infer
 CUDA_VISIBLE_DEVICES=0 python -m lerobot.scripts.lerobot_trace_gui \
-  --checkpoint=/path/to/final_ckpt \
-  --delta_stats_path=/path/to/normalizer_stats.json \
+  --checkpoint=mu0_release/final_ckpt \
+  --delta_stats_path=mu0_release/normalizer_stats.json \
   --port=8080
 ```
 
@@ -233,8 +233,8 @@ export GOOGLE_API_KEY=...         # Gemini (GEMINI_API_KEY is also accepted)
 ```bash
 # GPT (OpenAI)
 CUDA_VISIBLE_DEVICES=0 python src/lerobot/scripts/lerobot_predict_trace_gpt.py \
-  --test_dirs='[/path_to/test_set/*/*]' \
-  --first_frame_only=true --first_frame_offset=[4,8,12] \
+  --test_dirs='[mu0_release/test_set/*/*]' \
+  --first_frame_only=true --first_frame_offset='[4,8,12]' \
   --n_min=16 --n_max=16 \
   --use_depth_from=none --no_provide_history=true \
   --num_samples_for_metrics=5 \
@@ -243,8 +243,8 @@ CUDA_VISIBLE_DEVICES=0 python src/lerobot/scripts/lerobot_predict_trace_gpt.py \
 
 # Gemini (Google)
 CUDA_VISIBLE_DEVICES=0 python src/lerobot/scripts/lerobot_predict_trace_gemini.py \
-  --test_dirs='[/path_to/test_set/*/*]' \
-  --first_frame_only=true --first_frame_offset=[4,8,12] \
+  --test_dirs='[mu0_release/test_set/*/*]' \
+  --first_frame_only=true --first_frame_offset='[4,8,12]' \
   --n_min=16 --n_max=16 \
   --use_depth_from=none --no_provide_history=true \
   --num_samples_for_metrics=5 \
