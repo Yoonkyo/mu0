@@ -84,15 +84,15 @@ git submodule update --init third_party/robosuite third_party/robocasa
 Weights, evaluation data, and normalization stats are not shipped in this repo.
 They are hosted on the Hugging Face Hub
 ([`furonghuang-lab/mu0`](https://huggingface.co/furonghuang-lab/mu0)). Download the whole
-release in one command:
+release from the repository root:
 
 ```bash
 pip install -U "huggingface_hub[hf_transfer]"
 hf download furonghuang-lab/mu0 --local-dir mu0_release
-cd mu0_release && tar -xf test_set.tar    # only needed for evaluation
+tar -xf mu0_release/test_set.tar -C mu0_release    # only needed for evaluation
 ```
 
-This gives `final_ckpt/` (released checkpoint), `normalizer_stats.json`
+Inside `mu0_release/` you will find `final_ckpt/` (released checkpoint), `normalizer_stats.json`
 (delta/depth normalization stats used in training and evaluation), and
 `test_set.tar` (evaluation episodes; extracts to `test_set/`). You can also grab
 individual files via their `resolve` URLs, e.g.

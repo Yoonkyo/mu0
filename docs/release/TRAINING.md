@@ -82,14 +82,14 @@ evaluation set).
 
 ```bash
 hf download furonghuang-lab/mu0 sample_train_set.tar normalizer_stats.json --local-dir mu0_release
-cd mu0_release && tar -xf sample_train_set.tar    # extracts to sample_train_set/droid/<episode>/
+tar -xf mu0_release/sample_train_set.tar -C mu0_release
 ```
 
-Then use the episodes as the `--video_dirs` of §3 / §4, e.g. in §4:
+From the repository root, use these paths in the training command in §4.
 
 ```bash
-  --video_dirs='[/path/to/mu0_release/sample_train_set/droid/*]' \
-  --delta_stats_path=/path/to/mu0_release/normalizer_stats.json \
+  --video_dirs='[mu0_release/sample_train_set/droid/*]' \
+  --delta_stats_path=mu0_release/normalizer_stats.json \
 ```
 
 `normalizer_stats.json` holds the normalization stats the released checkpoint was
